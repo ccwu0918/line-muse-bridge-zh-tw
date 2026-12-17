@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE ⇄ Muse 橋接程式（台灣繁體中文化版）</title>
+<meta name="description" content="在 LINE 裡和你自己的 Muse 多輪對話。line-muse-bridge v0.3.0 台灣繁體中文化版說明頁。">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{color-scheme:dark;--bg:#0b1220;--card:#131c2e;--line:#24314d;--text:#e8eef7;--muted:#9fb0c7;--green:#06c755;--blue:#38bdf8;--amber:#fbbf24}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2rem;line-height:1.3;margin:.2em 0}.green{color:var(--green)}.blue{color:var(--blue)}
+  .sub{color:var(--muted);font-size:1.05rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.05rem;margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+  .warn{border-color:#5b4a1f;background:#221c0d}.warn h2{color:var(--amber)}
+  a{color:var(--blue)}code{background:#0a0f1a;border:1px solid var(--line);border-radius:6px;padding:.1em .4em}
+  ol,ul{padding-left:1.4em}footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+  .btn{display:inline-block;background:var(--green);color:#04150a;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin-right:10px}
+  .btn2{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+</style>
+</head>
+<body>
+<main>
+  <p class="sub">開源專案・台灣繁體中文化版・v0.3.0-zh-tw.1</p>
+  <h1><span class="green">LINE</span> ⇄ <span class="blue">Muse</span><br>在 LINE 裡跟自己的 Muse 多輪對話</h1>
+  <p class="sub">把 Muse 接入 LINE 的橋接程式：Windows 連按兩下安裝、網頁上填四步，就能在 LINE 裡交辦、追問自己的 Muse。預設只用免費的 reply，不占 LINE 推播額度；只放行綁定的一個帳號。</p>
+  <p>
+    <a class="btn" href="https://github.com/ccwu0918/line-muse-bridge-zh-tw">GitHub 專案與下載</a>
+    <a class="btn btn2" href="https://github.com/ccwu0918/line-muse-bridge-zh-tw/blob/main/README.md">完整安裝說明</a>
+  </p>
+
+  <div class="grid">
+    <section class="card"><h2>一鍵安裝</h2><p>連按兩下 <code>install.cmd</code>，網頁上填四步就能用。Windows 10/11，免系統管理員權限；macOS／Linux 可手動執行。</p></section>
+    <section class="card"><h2>不占推播額度</h2><p>預設只用免費的 reply，慢的回答按「查看結果」取回。台灣輕用量方案每月只有 200 則推播，這個設計繞開它。</p></section>
+    <section class="card"><h2>只有你能用</h2><p>驗證碼綁定一個 LINE 帳號，外網只開放 <code>/callback</code>，每個 webhook 都驗簽章。</p></section>
+  </div>
+
+  <section class="card warn">
+    <h2>風險提醒</h2>
+    <p>這是非官方工具，Muse 端透過社群工具 muse-cli 逆向內部協定連線，可能違反 Muse 服務條款，帳號可能被停用，風險自行評估。只適合個人自用，不要拿來做對外客服。設定頁只在本機開啟，LINE 權杖與 Muse cookie 只貼在本機設定頁，永不貼進聊天室。</p>
+  </section>
+
+  <h2>怎麼運作</h2>
+  <p>你的 LINE ⇄ LINE 官方帳號 ⇄ 公開 HTTPS 通道 ⇄ 你電腦上的橋接程式 ⇄ muse-cli ⇄ 你的 Muse。程式跑在你自己的電腦上，憑證留在自己電腦；對話會出現在 Muse App 名為「LINE」的側聊。</p>
+
+  <h2>安裝四步</h2>
+  <ol>
+    <li>LINE 官方帳號：貼上 Channel secret 與 Channel access token。</li>
+    <li>Muse 登入：從瀏覽器複製 <code>hatch_sess</code> cookie 貼上。</li>
+    <li>連線方式：選「自動」按連線，程式自動設定並測試 webhook。</li>
+    <li>綁定你的 LINE：加官方帳號好友，把 6 位數驗證碼傳過去。</li>
+  </ol>
+  <p>另需在 LINE 後台手動關閉「自動回應訊息」、開啟 Webhook。詳細步驟、連線方式比較、安全說明與常見問題見 GitHub README。</p>
+
+  <h2>版本</h2>
+  <ul>
+    <li>上游：fmrib00/line-muse-bridge v0.3.0（MIT 授權）</li>
+    <li>本版：台灣繁體中文化，介面、訊息與文件改為台灣繁體中文用語，功能與上游相同</li>
+    <li>本頁為說明 PWA，可安裝到手機桌面；橋接程式本體在自己的電腦上執行，設定頁只在本機存取</li>
+  </ul>
+
+  <footer>本專案與 Meta、Muse、LINE、Cloudflare 都沒有關係。商標僅供識別。</footer>
+</main>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

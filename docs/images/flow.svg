@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240">
+  <rect width="960" height="240" fill="#0b1220"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="30" y="80" width="150" height="80" rx="16" fill="#06c755"/>
+    <text x="105" y="128" font-size="26" font-weight="bold" fill="#04150a">你的 LINE</text>
+    <rect x="230" y="80" width="170" height="80" rx="16" fill="#131c2e" stroke="#24314d"/>
+    <text x="315" y="128" font-size="24" fill="#e8eef7">LINE 官方帳號</text>
+    <rect x="450" y="80" width="170" height="80" rx="16" fill="#131c2e" stroke="#24314d"/>
+    <text x="535" y="118" font-size="24" fill="#e8eef7">公開 HTTPS</text>
+    <text x="535" y="148" font-size="20" fill="#9fb0c7">通道</text>
+    <rect x="670" y="80" width="130" height="80" rx="16" fill="#131c2e" stroke="#24314d"/>
+    <text x="735" y="118" font-size="24" fill="#e8eef7">橋接程式</text>
+    <text x="735" y="148" font-size="18" fill="#9fb0c7">你的電腦</text>
+    <rect x="845" y="80" width="95" height="80" rx="16" fill="#38bdf8"/>
+    <text x="892" y="128" font-size="24" font-weight="bold" fill="#06222e">Muse</text>
+    <g stroke="#9fb0c7" stroke-width="4">
+      <path d="M182 120h44M402 120h44M622 120h44M802 120h38"/>
+    </g>
+    <g fill="#9fb0c7">
+      <path d="M226 120l-14-8v16zM446 120l-14-8v16zM666 120l-14-8v16zM840 120l-14-8v16z"/>
+    </g>
+  </g>
+</svg>
